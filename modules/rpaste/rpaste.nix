@@ -28,7 +28,7 @@
   };
 
   flake.homeModules.rpaste = { config, ... }: {
-    home.packages = [ inputs.self.packages.rpaste ];
+    home.packages = [ inputs.self.packages.x86_64-linux.rpaste ];
     age.secrets.rpaste.file = ./rpaste.toml;
     age.secrets.rpaste.path = "${config.home.homeDirectory}/.config/rustypaste/config.toml";
   };
