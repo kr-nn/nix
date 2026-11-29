@@ -9,13 +9,27 @@ content=false
 non_upload=false
 help=false
 
+notify() {
+    notify-send --app-name="Rustypaste" "$@" || true
+}
+
 die() {
     printf 'Error: %s\n' "$*" >&2
+
+    notify \
+        --icon=dialog-error \
+        --urgency=critical \
+        "Rustypaste error" "$*"
+
     exit 1
 }
 
 warning() {
     printf 'Warning: %s\n' "$*" >&2
+
+    notify \
+        --icon=dialog-warning \
+        "Rustypaste warning" "$*"
 }
 
 tmpdir=$(mktemp -d)
@@ -109,17 +123,14 @@ while (( $# > 0 )); do
             shift
             ;;
 
-        --pretty)
-            args+=("$1")
-            shift
-            ;;
-
         --)
             shift
+
             if (( $# > 0 )); then
                 content=true
                 args+=(-- "$@")
             fi
+
             break
             ;;
 
@@ -135,8 +146,6 @@ while (( $# > 0 )); do
             ;;
 
         -?*)
-            # Recognize native combined short options,
-            # including -ou, -e7d and -nNAME.
             flags="${1:1}"
             original="$1"
             shift
@@ -150,11 +159,11 @@ while (( $# > 0 )); do
                         help=true
                         non_upload=true
                         ;;
+
                     v|V|l|d)
                         non_upload=true
                         ;;
-                    p)
-                        ;;
+
                     e|n|u|r|c|s|a)
                         case "$flag" in
                             e) expire=true ;;
@@ -224,13 +233,13 @@ if [[ -n "$custom" ]]; then
     fi
 fi
 
+# Pass non-upload operations directly to rpaste.
 if "$non_upload"; then
     if "$clip" || "$qr" || "$perm" || [[ -n "$custom" ]]; then
         die "Wrapper upload options require an upload operation"
     fi
 
-    "$RPASTE_NATIVE" "${args[@]}"
-    exit $?
+    exec "$RPASTE_NATIVE" "${args[@]}"
 fi
 
 extra=()
@@ -254,11 +263,12 @@ if "$clip"; then
 
     mime=""
 
-    # Prefer actual binary content over textual representations.
+    # Prefer binary content over textual representations.
     while IFS= read -r type; do
         case "$type" in
             text/*|UTF8_STRING|STRING|TEXT|TARGETS|TIMESTAMP|MULTIPLE)
                 ;;
+
             image/*|application/*|audio/*|video/*)
                 mime="$type"
                 break
@@ -297,6 +307,7 @@ if "$clip"; then
     esac
 
     mv "$tmpdir/clipboard" "$tmpdir/clipboard.$ext"
+
     args+=("$tmpdir/clipboard.$ext")
     content=true
 fi
@@ -308,6 +319,7 @@ if ! "$content"; then
         --getopenfilename "$HOME" \
         --multiple \
         --separate-output); then
+
         exit 0
     fi
 
@@ -317,7 +329,7 @@ if ! "$content"; then
     args+=(-- "${files[@]}")
 fi
 
-# Perform the upload and preserve native output.
+# Perform the upload.
 if ! "$RPASTE_NATIVE" \
     "${extra[@]}" \
     "${args[@]}" > "$tmpdir/output"; then
@@ -326,6 +338,7 @@ if ! "$RPASTE_NATIVE" \
     die "Upload failed"
 fi
 
+# Preserve native output.
 cat "$tmpdir/output"
 
 # Extract resulting URLs.
@@ -335,16 +348,23 @@ mapfile -t urls < <(
 )
 
 if (( ${#urls[@]} == 0 )); then
-    warning "No URL found in upload response"
+    warning "Upload completed, but no URL was found in the response"
     exit 0
 fi
 
-# Copy all resulting URLs to the clipboard.
-if ! printf '%s\n' "${urls[@]}" | wl-copy; then
-    warning "Unable to copy URLs to clipboard"
+# Copy resulting URLs to the clipboard.
+if printf '%s\n' "${urls[@]}" | wl-copy; then
+    notify \
+        --icon=edit-copy \
+        "Upload successful" \
+        "$(printf '%s\n' "${urls[@]}")
+
+Copied to clipboard."
+else
+    warning "Upload succeeded, but clipboard copy failed"
 fi
 
-# Display graphical QR codes.
+# Generate and display graphical QR codes.
 if "$qr"; then
     for i in "${!urls[@]}"; do
         if ! qrencode \
@@ -362,12 +382,13 @@ if "$qr"; then
     images=("$tmpdir"/qr-*.png)
 
     if (( ${#images[@]} > 0 )); then
-      (
-      trap 'rm -rf -- "$tmpdir"' EXIT
-      display "${images[@]}"
-      ) </dev/null >/dev/null 2>&1 &
+        (
+            trap 'rm -rf -- "$tmpdir"' EXIT
 
-      disown
-      trap - EXIT
+            display "${images[@]}"
+        ) </dev/null >/dev/null 2>&1 &
+
+        disown
+        trap - EXIT
     fi
 fi

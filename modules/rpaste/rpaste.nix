@@ -12,6 +12,7 @@
         file
         coreutils
         gnugrep
+        libnotify
       ];
 
       text = ''
