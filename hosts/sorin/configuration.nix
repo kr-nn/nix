@@ -40,7 +40,7 @@ let
       enable = true;
       package = ckb-next;
     };
-    services.touchegg.enable = true;
+    #services.touchegg.enable = true;
     # For printers and scanners
     services.avahi = { enable = true; openFirewall = true;};
     hardware.sane = { enable = true; openFirewall = true; extraBackends = [ pkgs.hplipWithPlugin pkgs.sane-airscan ]; };
