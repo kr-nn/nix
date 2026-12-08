@@ -7,7 +7,7 @@
   services.desktopManager.plasma6.enable = true;
   programs.partition-manager.enable = true;
 
-  environment.systemPackages = [ pkgs.kdePackages.korganizer ];
+  environment.systemPackages = [ pkgs.kdePackages.korganizer pkgs.kdePackages.kio-s3 ];
   programs.kde-pim.enable = true;
   services.xserver = {
     enable = true;
