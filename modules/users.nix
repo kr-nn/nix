@@ -24,6 +24,7 @@ let
       inputs.self.homeModules.neovim
       inputs.self.homeModules.ssh
       inputs.self.homeModules.git
+      inputs.self.homeModules.s3
       inputs.self.homeModules.rpaste
       inputs.self.homeModules.terminal-packages
       inputs.nix-index.homeModules.default
