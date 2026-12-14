@@ -32,7 +32,7 @@ in {
       '';
       in {
     age.identityPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" "${config.home.homeDirectory}/.ssh/age.key" ];
-    home.packages = with pkgs; [ age rbw pinentry-all ];
+    home.packages = with pkgs; [ ragenix age rbw pinentry-all ];
 
     programs.rbw = {
       enable = true;
