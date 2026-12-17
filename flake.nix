@@ -13,7 +13,7 @@
     xremap.inputs.nixpkgs.follows = "nixpkgs-sorin";
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs-sorin";
-    funscript-dolphin.url = "https://vladevpayne.xyz/git/vlad/funscript-dolphin";
+    funscript-dolphin.url = "https://vladevpayne.xyz/git/vlad/funscript-dolphin/archive/master.zip";
 
   };
 
