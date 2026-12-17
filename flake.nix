@@ -13,10 +13,11 @@
     xremap.inputs.nixpkgs.follows = "nixpkgs-sorin";
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs-sorin";
+    funscript-dolphin.url = "https://vladevpayne.xyz/git/vlad/funscript-dolphin";
 
   };
 
-  outputs = { self, nixpkgs-sorin, stylix, xremap, nixos-hardware, agenix, ... }:
+  outputs = { self, nixpkgs-sorin, stylix, xremap, nixos-hardware, agenix, funscript-dolphin, ... }:
 
   # ARGS ========================================================================
     let
@@ -44,6 +45,7 @@
        ./hosts/_mods/docker.nix
 
        agenix.nixosModules.default
+       inputs.funscript-dolphin.nixosModules.default
        nixos-hardware.nixosModules.framework-13-7040-amd /*stylix.nixosModules.stylix*/ ] ++ commonModules;
     };
   };

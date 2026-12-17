@@ -16,6 +16,7 @@
   };
 
   programs.kdeconnect.enable = true;
+  programs.funscript-dolphin.enable = true;
   #nixpkgs.overlays = lib.singleton (final: prev: { # I don't remember what this is
   #  kdePackages = prev.kdePackages // {
   #    plasma-workspace = let
