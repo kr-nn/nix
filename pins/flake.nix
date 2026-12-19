@@ -11,6 +11,9 @@
 
   outputs = inputs:
     builtins.mapAttrs
-      (_: input: input.legacyPackages.x86_64-linux)
+      (_: input: import input {
+        system = "x86_64-linux";
+        config.allowUnfree = true;
+      })
       (builtins.removeAttrs inputs [ "self" ]);
 }
