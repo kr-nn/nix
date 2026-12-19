@@ -1,8 +1,7 @@
-{ ... }: {
+{ inputs, ... }: {
 
-  flake.homeModules.personal-packages = { config, pkgs, ... }: {
+  flake.homeModules.personal-packages = { pkgs, ... }: {
 
-    multiverse.lock = ./multiverse.lock;
     home.packages = [
 
       # docs
@@ -12,7 +11,7 @@
       # Social
       pkgs.vesktop
       pkgs.telegram-desktop
-      config.multiverse.locked.signal-desktop
+      inputs.pins.signal.signal-desktop
 
       # Entertainment
       pkgs.mpv

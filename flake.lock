@@ -371,6 +371,22 @@
         "type": "github"
       }
     },
+    "pins": {
+      "inputs": {
+        "rustdesk": "rustdesk",
+        "signal": "signal",
+        "vivaldi": "vivaldi"
+      },
+      "locked": {
+        "path": "./pins",
+        "type": "path"
+      },
+      "original": {
+        "path": "./pins",
+        "type": "path"
+      },
+      "parent": []
+    },
     "plasma": {
       "inputs": {
         "home-manager": [
@@ -405,8 +421,41 @@
         "nix-index": "nix-index",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
+        "pins": "pins",
         "plasma": "plasma",
         "stylix": "stylix"
+      }
+    },
+    "rustdesk": {
+      "locked": {
+        "lastModified": 1797601998,
+        "narHash": "sha256-19Z28IV4G9U8mRouGnzaU4X8I8PSYKfYX9inLeBdKXg=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "d0b51efb684edd5ace2ae3fa984d97196e9affdd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-26.11-small",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "signal": {
+      "locked": {
+        "lastModified": 1797601998,
+        "narHash": "sha256-19Z28IV4G9U8mRouGnzaU4X8I8PSYKfYX9inLeBdKXg=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "d0b51efb684edd5ace2ae3fa984d97196e9affdd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-26.11-small",
+        "repo": "nixpkgs",
+        "type": "github"
       }
     },
     "stylix": {
@@ -551,6 +600,22 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "vivaldi": {
+      "locked": {
+        "lastModified": 1797601998,
+        "narHash": "sha256-19Z28IV4G9U8mRouGnzaU4X8I8PSYKfYX9inLeBdKXg=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "d0b51efb684edd5ace2ae3fa984d97196e9affdd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-26.11-small",
+        "repo": "nixpkgs",
         "type": "github"
       }
     }
