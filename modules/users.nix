@@ -10,10 +10,6 @@ let
         home.stateVersion = "26.05";
         programs.home-manager.enable = true;
         nixpkgs.config.allowUnfree = true;
-        multiverse = {
-          enable = true;
-          config.allowUnfree = true;
-        };
       })
     ] ++ addModules;
   };
@@ -28,7 +24,6 @@ let
       inputs.self.homeModules.rpaste
       inputs.self.homeModules.terminal-packages
       inputs.nix-index.homeModules.default
-      inputs.multiverse.homeManagerModules.default
       inputs.agenix.homeManagerModules.default
       inputs.nixvim.homeModules.nixvim
     ] ++ extraModules;

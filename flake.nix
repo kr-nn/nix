@@ -10,7 +10,6 @@
 
     ## packages
     pins.url = "path:./pins";
-    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     neix = { url = "github:Hovirix/neix"; inputs.nixpkgs.follows = "nixpkgs"; };
     nix-index = { url = "github:nix-community/nix-index-database"; inputs.nixpkgs.follows = ""; };
 
