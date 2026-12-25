@@ -27,7 +27,11 @@ let
   # OS things ==================================================
   main = lib.mkMerge [ /*theme*/ {
 
-    environment.systemPackages = with pkgs; [ networkmanager-openvpn lockscreenWallpaper fwupd framework-tool ];
+    environment.systemPackages = with pkgs; [ lockscreenWallpaper fwupd framework-tool ];
+    services.openssh = {
+      enable = true;
+      openFirewall = true;
+    };
 
     ## Networking ==============================================================
     networking.hostName = "sorin";
