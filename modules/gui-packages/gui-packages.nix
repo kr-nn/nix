@@ -8,7 +8,6 @@
       pkgs.appimage-run
       pkgs.steam-run
       pkgs.deskflow
-      pkgs.chatgpt
 
       inputs.pins.rustdesk.rustdesk
       inputs.pins.vivaldi.vivaldi
